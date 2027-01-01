@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Enter</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet" />
+
+<script>
+  try {
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  } catch (e) {}
+</script>
+
+<style>
+  :root {
+    --black: #0a0a0a;
+    --bg-base: #0a0a0a;
+    --card-bg: rgba(18, 18, 18, 0.82);
+    --card-border: rgba(255, 242, 18, 0.35);
+    --card-shadow:
+      0 0 0 1px rgba(255, 242, 18, 0.05),
+      0 30px 80px rgba(0, 0, 0, 0.8),
+      0 0 60px rgba(255, 242, 18, 0.06);
+
+    --surface: #0d0d0d;
+    --surface-2: #1c1c1c;
+    --surface-hover: #0f0f0f;
+    --disabled-bg: #2a2a2a;
+    --border: #262626;
+    --radio-border: #3a3a3a;
+    --input-bg: #0d0d0d;
+    --input-border: #262626;
+    --placeholder: #555;
+
+    --text: #f5f5f5;
+    --text-2: #c9c9c9;
+    --text-muted: #9a9a9a;
+    --text-dim: #7a7a7a;
+    --text-faint: #4a4a4a;
+
+    --yellow: #FFF212;
+    --gold: #FFF212;
+    --yellow-soft: rgba(255, 242, 18, 0.35);
+    --red: #ff3b3b;
+    --green: #33d17a;
+
+    --tg-blue: #0088cc;
+    --tg-blue-hover: #00a2f0;
+
+    --vignette-1: rgba(0, 0, 0, 0.55);
+    --vignette-2: rgba(0, 0, 0, 0.92);
+
+    --font: 'Questrial', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  [data-theme="light"] {
+    --bg-base: #f5f3ec;
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --card-border: rgba(0, 0, 0, 0.22);
+    --card-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.06),
+      0 20px 60px rgba(0, 0, 0, 0.12),
+      0 0 40px rgba(0, 0, 0, 0.02);
+
+    --surface: #ffffff;
+    --surface-2: #ece8db;
+    --surface-hover: #f6f4ec;
+    --disabled-bg: #e2ddcd;
+    --border: #d6d1c0;
+    --radio-border: #b8b3a2;
+    --input-bg: #ffffff;
+    --input-border: #d6d1c0;
+    --placeholder: #a09b8d;
+
+    --text: #0a0a0a;
+    --text-2: #1f1d18;
+    --text-muted: #4a463d;
+    --text-dim: #5a564c;
+    --text-faint: #8a8578;
+
+    --gold: #7a6800;
+    --yellow-soft: rgba(140, 120, 0, 0.35);
+    --red: #b81d1d;
+    --green: #0f6b34;
+
+    --vignette-1: rgba(80, 80, 80, 0.04);
+    --vignette-2: rgba(80, 80, 80, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--bg-base);
+    font-family: var(--font);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ============ BACKGROUND ============ */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background-color: var(--bg-base);
+    background-image:
+      linear-gradient(rgba(255, 242, 18, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 242, 18, 0.05) 1px, transparent 1px),
+      repeating-linear-gradient(135deg, rgba(255, 242, 18, 0.02) 0 1px, transparent 1px 11px),
+      repeating-linear-gradient(45deg,  rgba(255, 242, 18, 0.013) 0 1px, transparent 1px 11px),
+      radial-gradient(1100px 650px at 50% -12%, rgba(255, 242, 18, 0.16), transparent 62%),
+      radial-gradient(800px 520px at 92% 108%, rgba(255, 242, 18, 0.08), transparent 58%);
+    background-size: 56px 56px, 56px 56px, auto, auto, auto, auto;
+    background-repeat: repeat, repeat, repeat, repeat, no-repeat, no-repeat;
+  }
+
+  [data-theme="light"] .bg {
+    background-image:
+      linear-gradient(rgba(100, 100, 100, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(100, 100, 100, 0.08) 1px, transparent 1px),
+      repeating-linear-gradient(135deg, rgba(100, 100, 100, 0.03) 0 1px, transparent 1px 11px),
+      repeating-linear-gradient(45deg,  rgba(100, 100, 100, 0.02) 0 1px, transparent 1px 11px),
+      radial-gradient(1100px 650px at 50% -12%, rgba(160, 160, 160, 0.28), transparent 62%),
+      radial-gradient(800px 520px at 92% 108%, rgba(160, 160, 160, 0.18), transparent 58%);
+  }
+
+  .bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    opacity: 0.10;
+    mix-blend-mode: overlay;
+  }
+
+  .bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      120% 90% at 50% 45%,
+      transparent 40%,
+      var(--vignette-1) 78%,
+      var(--vignette-2) 100%
+    );
+  }
+
+  .dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255, 242, 18, 0.16) 1px, transparent 1.7px);
+    background-size: 24px 24px;
+    background-position: 12px 12px;
+    mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 78%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 78%);
+    opacity: 0.7;
+  }
+  [data-theme="light"] .dots {
+    background-image: radial-gradient(circle, rgba(110, 110, 110, 0.3) 1px, transparent 1.7px);
+  }
+
+  .crosses {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cpath d='M65 56v18M56 65h18' stroke='%23FFF212' stroke-opacity='0.18' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-size: 130px 130px;
+    background-position: 30px 20px;
+    opacity: 0.9;
+  }
+  [data-theme="light"] .crosses {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cpath d='M65 56v18M56 65h18' stroke='%23888888' stroke-opacity='0.35' stroke-width='1.2'/%3E%3C/svg%3E");
+  }
+
+  .streaks {
+    position: absolute;
+    inset: -20%;
+    background-image: repeating-linear-gradient(115deg, transparent 0 140px, rgba(255, 242, 18, 0.028) 140px 145px, transparent 145px 300px);
+    animation: streakDrift 26s linear infinite alternate;
+  }
+  [data-theme="light"] .streaks {
+    background-image: repeating-linear-gradient(115deg, transparent 0 140px, rgba(110, 110, 110, 0.05) 140px 145px, transparent 145px 300px);
+  }
+  @keyframes streakDrift {
+    from { transform: translate3d(-30px, 0, 0); }
+    to   { transform: translate3d(30px, 0, 0); }
+  }
+
+  .rings {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 820px; height: 820px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 242, 18, 0.10);
+    animation: spin 90s linear infinite;
+  }
+  .rings::before, .rings::after { content: ''; position: absolute; border-radius: 50%; }
+  .rings::before { inset: 80px; border: 1px dashed rgba(255, 242, 18, 0.10); }
+  .rings::after  { inset: 170px; border: 1px solid rgba(255, 242, 18, 0.07); }
+  [data-theme="light"] .rings { border-color: rgba(110, 110, 110, 0.16); }
+  [data-theme="light"] .rings::before { border-color: rgba(110, 110, 110, 0.16); }
+  [data-theme="light"] .rings::after  { border-color: rgba(110, 110, 110, 0.12); }
+  @keyframes spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .scan {
+    position: absolute;
+    left: 0; right: 0;
+    height: 160px;
+    background: linear-gradient(to bottom, transparent, rgba(255, 242, 18, 0.055), transparent);
+    animation: sweep 11s linear infinite;
+  }
+  [data-theme="light"] .scan {
+    background: linear-gradient(to bottom, transparent, rgba(110, 110, 110, 0.07), transparent);
+  }
+  @keyframes sweep {
+    from { transform: translateY(-180px); }
+    to   { transform: translateY(100vh); }
+  }
+
+  .bracket {
+    position: absolute;
+    width: 42px; height: 42px;
+    border: 1px solid rgba(255, 242, 18, 0.28);
+  }
+  [data-theme="light"] .bracket {
+    border-color: rgba(0, 0, 0, 0.22);
+  }
+  .b-tl { top: 26px; left: 26px; border-right: none; border-bottom: none; }
+  .b-tr { top: 26px; right: 26px; border-left: none; border-bottom: none; }
+  .b-bl { bottom: 26px; left: 26px; border-right: none; border-top: none; }
+  .b-br { bottom: 26px; right: 26px; border-left: none; border-top: none; }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    will-change: transform;
+  }
+  .orb-1 {
+    width: 440px; height: 440px;
+    top: -140px; left: -100px;
+    background: radial-gradient(circle, rgba(255, 242, 18, 0.30), transparent 65%);
+    animation: drift1 18s ease-in-out infinite alternate;
+  }
+  .orb-2 {
+    width: 540px; height: 540px;
+    bottom: -200px; right: -140px;
+    background: radial-gradient(circle, rgba(255, 242, 18, 0.18), transparent 65%);
+    animation: drift2 24s ease-in-out infinite alternate;
+  }
+  [data-theme="light"] .orb-1 {
+    background: radial-gradient(circle, rgba(160, 160, 160, 0.45), transparent 65%);
+  }
+  [data-theme="light"] .orb-2 {
+    background: radial-gradient(circle, rgba(160, 160, 160, 0.3), transparent 65%);
+  }
+  @keyframes drift1 {
+    from { transform: translate3d(0,0,0) scale(1); }
+    to   { transform: translate3d(70px,50px,0) scale(1.15); }
+  }
+  @keyframes drift2 {
+    from { transform: translate3d(0,0,0) scale(1); }
+    to   { transform: translate3d(-60px,-40px,0) scale(1.12); }
+  }
+
+  /* ============ THEME TOGGLE (base) ============ */
+  .theme-toggle {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--gold);
+    cursor: pointer;
+    padding: 0;
+    font-family: var(--font);
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+  }
+  .theme-toggle:hover {
+    border-color: var(--gold);
+    transform: scale(1.06);
+  }
+  .theme-toggle:active {
+    transform: scale(0.96);
+  }
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .theme-toggle svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+  .theme-toggle .icon-sun { display: block; }
+  .theme-toggle .icon-moon { display: none; }
+  [data-theme="light"] .theme-toggle .icon-sun { display: none; }
+  [data-theme="light"] .theme-toggle .icon-moon { display: block; }
+
+  /* Page 1: inside yellow header box */
+  .header-box .theme-toggle {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.22);
+    color: #0a0a0a;
+    z-index: 2;
+  }
+  .header-box .theme-toggle:hover {
+    background: rgba(0, 0, 0, 0.14);
+    border-color: rgba(0, 0, 0, 0.42);
+  }
+  .header-box .theme-toggle:focus-visible {
+    outline: 2px solid #0a0a0a;
+    outline-offset: 3px;
+  }
+
+  /* Pages 2 & 3: top-right of card */
+  .card-toggle {
+    position: absolute;
+    top: 44px;
+    right: 38px;
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: #0a0a0a;
+    z-index: 2;
+  }
+  .card-toggle:hover {
+    border-color: var(--yellow);
+    box-shadow: 0 4px 12px rgba(255, 242, 18, 0.4);
+  }
+  .card-toggle:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+  }
+
+  /* ============ CARD ============ */
+  .card {
+    position: relative;
+    z-index: 1;
+    width: min(430px, 100%);
+    padding: 44px 38px 38px;
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--card-shadow);
+    animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 38px;
+    width: 60px; height: 2px;
+    background: var(--yellow);
+  }
+  [data-theme="light"] .card::before {
+    background: #0a0a0a;
+  }
+
+  /* ============ LOGO SLOT ============ */
+  .logo-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+  .logo-slot {
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--yellow);
+    border: 1px solid var(--yellow);
+    overflow: hidden;
+    box-shadow: 0 6px 22px rgba(255, 242, 18, 0.32);
+    font-size: 42px;
+    line-height: 1;
+    user-select: none;
+  }
+  .logo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  [data-theme="light"] .logo-slot {
+    box-shadow: 0 6px 22px rgba(255, 242, 18, 0.45);
+  }
+
+  /* ============ YELLOW HEADER BOX ============ */
+  .header-box {
+    position: relative;
+    background: var(--yellow);
+    border-radius: 14px;
+    padding: 22px 24px 20px;
+    margin-bottom: 26px;
+    color: #0a0a0a;
+    box-shadow: 0 8px 26px rgba(255, 242, 18, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  [data-theme="light"] .header-box {
+    box-shadow: 0 8px 26px rgba(255, 242, 18, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  .header-box .badge {
+    color: #0a0a0a;
+    margin-bottom: 12px;
+  }
+  .header-box .badge .dot {
+    background: #ff3b3b;
+    box-shadow: 0 0 10px rgba(255, 59, 59, 0.55);
+  }
+  .header-box h1 {
+    color: #0a0a0a;
+    margin-bottom: 4px;
+  }
+  .header-box h1 span {
+    color: #ff3b3b;
+  }
+  .header-box .sub {
+    color: rgba(10, 10, 10, 0.78);
+    margin-bottom: 0;
+    font-size: 13px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 18px;
+  }
+  .badge .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 12px var(--red);
+    animation: pulse 2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  .badge-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .badge-stack .badge { margin-bottom: 0; }
+
+  .badge-status {
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding-left: 15px;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.45; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  h1 span { color: var(--gold); }
+
+  .pulse-dots {
+    display: inline-block;
+    color: var(--gold);
+    animation: blink 1.4s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+  }
+
+  .sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    letter-spacing: 0.02em;
+  }
+
+  .sub.identity {
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    font-size: 14px;
+    text-shadow: 0 0 12px rgba(255, 242, 18, 0.35);
+  }
+  [data-theme="light"] .sub.identity {
+    text-shadow: none;
+  }
+
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .field input {
+    width: 100%;
+    padding: 14px 16px;
+    font-family: var(--font);
+    font-size: 14px;
+    color: var(--text);
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+  .field input::placeholder { color: var(--placeholder); }
+  .field input:focus {
+    border-color: var(--gold);
+    background: var(--input-bg);
+    box-shadow: 0 0 0 3px rgba(255, 242, 18, 0.12);
+  }
+  .field input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .field input.invalid {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(255, 242, 18, 0.18);
+    animation: shake 0.4s ease;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(-6px); }
+    75%      { transform: translateX(6px); }
+  }
+
+  .input-wrap { position: relative; }
+  .input-wrap .at-prefix {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 14px;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .input-wrap input { padding-left: 30px; }
+
+  /* ============ AGREEMENT SECTION ============ */
+  .agreement {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px dashed rgba(255, 242, 18, 0.22);
+  }
+  [data-theme="light"] .agreement {
+    border-top-color: rgba(0, 0, 0, 0.22);
+  }
+  .agreement-title {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .agreement-title::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--yellow);
+    box-shadow: 0 0 10px var(--yellow);
+  }
+  [data-theme="light"] .agreement-title::before {
+    box-shadow: none;
+  }
+
+  .clause {
+    background: rgba(255, 242, 18, 0.035);
+    border: 1px solid rgba(255, 242, 18, 0.18);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  [data-theme="light"] .clause {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.18);
+  }
+  .clause:hover {
+    border-color: rgba(255, 242, 18, 0.35);
+    background: rgba(255, 242, 18, 0.06);
+  }
+  [data-theme="light"] .clause:hover {
+    border-color: rgba(0, 0, 0, 0.32);
+    background: rgba(0, 0, 0, 0.04);
+  }
+  .clause.checked {
+    border-color: rgba(255, 242, 18, 0.55);
+    background: rgba(255, 242, 18, 0.09);
+  }
+  [data-theme="light"] .clause.checked {
+    border-color: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.05);
+  }
+  .clause p {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text-2);
+    letter-spacing: 0.01em;
+    margin-bottom: 10px;
+  }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .check-row input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+  .checkbox-box {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border: 2px solid var(--gold);
+    border-radius: 5px;
+    background: rgba(255, 242, 18, 0.05);
+    display: grid;
+    place-items: center;
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  }
+  [data-theme="light"] .checkbox-box {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: #0a0a0a;
+  }
+  .checkbox-box svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--black);
+    stroke-width: 3;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  [data-theme="light"] .checkbox-box svg {
+    stroke: #ffffff;
+  }
+  .check-row input[type="checkbox"]:checked + .checkbox-box {
+    background: var(--yellow);
+    box-shadow: 0 0 0 3px rgba(255, 242, 18, 0.22), 0 0 16px rgba(255, 242, 18, 0.4);
+  }
+  [data-theme="light"] .check-row input[type="checkbox"]:checked + .checkbox-box {
+    background: #0a0a0a;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.15);
+  }
+  .check-row input[type="checkbox"]:checked + .checkbox-box svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .check-row input[type="checkbox"]:focus-visible + .checkbox-box {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .check-row:hover .checkbox-box {
+    transform: scale(1.05);
+  }
+
+  .check-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+  }
+  .check-row input[type="checkbox"]:checked ~ .check-label {
+    color: var(--gold);
+  }
+
+  /* ============ BUTTONS ============ */
+  .btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 16px;
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--yellow);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+  }
+  .btn:hover:not(:disabled) {
+    background: #FFF67A;
+    box-shadow: 0 10px 30px rgba(255, 242, 18, 0.28);
+    transform: translateY(-2px);
+  }
+  .btn:active:not(:disabled) { transform: translateY(0); }
+  .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .btn:disabled {
+    background: var(--disabled-bg);
+    color: var(--text-dim);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+    opacity: 0.85;
+  }
+
+  /* Unlocking loading state — keeps button yellow and pulsing */
+  .btn.loading,
+  .btn.loading:disabled {
+    background: var(--yellow);
+    color: var(--black);
+    opacity: 1;
+    cursor: progress;
+    box-shadow: 0 0 0 3px rgba(255, 242, 18, 0.18), 0 0 30px rgba(255, 242, 18, 0.35);
+    animation: unlockPulse 1s ease-in-out infinite;
+    transform: none;
+  }
+  @keyframes unlockPulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.55; }
+  }
+
+  .btn-gain-access {
+    width: 100%;
+    margin-top: 18px;
+    padding: 16px;
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--yellow);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    animation: gsIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    transition: transform 0.15s ease, box-shadow 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+  }
+  .btn-gain-access:hover:not(:disabled) {
+    background: #FFF67A;
+    box-shadow: 0 10px 30px rgba(255, 242, 18, 0.28);
+    transform: translateY(-2px);
+  }
+  .btn-gain-access:active:not(:disabled) { transform: translateY(0); }
+  .btn-gain-access:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .btn-gain-access:disabled {
+    background: var(--disabled-bg);
+    color: var(--text-dim);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+    opacity: 0.85;
+  }
+
+  @keyframes gsIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ TELEGRAM BUTTON ============ */
+  .btn-telegram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 14px;
+    padding: 15px 16px;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--tg-blue);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+  .btn-telegram:hover {
+    background: var(--tg-blue-hover);
+    box-shadow: 0 10px 30px rgba(0, 136, 204, 0.35);
+    transform: translateY(-2px);
+  }
+  .btn-telegram:active { transform: translateY(0); }
+  .btn-telegram:focus-visible { outline: 2px solid var(--tg-blue); outline-offset: 4px; }
+  .btn-telegram svg { display: block; flex-shrink: 0; }
+
+  .status {
+    min-height: 18px;
+    margin-top: 16px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease, color 0.3s ease;
+  }
+  .status.show { opacity: 1; }
+  .status.error { color: var(--red); text-shadow: 0 0 12px rgba(255, 59, 59, 0.3); }
+  [data-theme="light"] .status.error { text-shadow: none; }
+
+  .foot {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  /* ============ BACK BUTTON ============ */
+  .back-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    color: var(--gold);
+    background: rgba(255, 242, 18, 0.06);
+    border: 1px solid rgba(255, 242, 18, 0.25);
+    border-radius: 8px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  }
+  [data-theme="light"] .back-btn {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.22);
+  }
+  .back-btn svg { display: block; }
+  .back-btn:hover {
+    background: rgba(255, 242, 18, 0.14);
+    border-color: var(--gold);
+    transform: translateX(-2px);
+  }
+  [data-theme="light"] .back-btn:hover {
+    background: rgba(0, 0, 0, 0.08);
+    border-color: #0a0a0a;
+  }
+  .back-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  /* ============ TERMINAL (page 2 scan) ============ */
+  .search-panel { margin-top: 4px; }
+
+  .terminal {
+    background: #050505;
+    border: 1px solid rgba(255, 242, 18, 0.22);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    box-shadow: 0 0 0 1px rgba(255, 242, 18, 0.04), 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    background: #0d0d0d;
+    border-bottom: 1px solid rgba(255, 242, 18, 0.14);
+  }
+  .term-dots {
+    display: inline-flex;
+    gap: 5px;
+  }
+  .term-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2a2a2a;
+  }
+  .term-dots span:nth-child(1) { background: #ff3b3b; }
+  .term-dots span:nth-child(2) { background: #ffd400; }
+  .term-dots span:nth-child(3) { background: #33d17a; }
+
+  .term-title {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #7a7a7a;
+  }
+
+  .term-body {
+    padding: 10px 12px 12px;
+    min-height: 152px;
+    color: #c9c9c9;
+    font-size: 11px;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .term-line {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    opacity: 0;
+    transform: translateY(2px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .term-line.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .term-line .prompt { color: var(--yellow); }
+  .term-line .info { color: #9a9a9a; }
+  .term-line .ok { color: #33d17a; }
+  .term-line .err { color: #ff3b3b; }
+
+  .term-cursor {
+    display: inline-block;
+    width: 7px;
+    height: 11px;
+    background: var(--yellow);
+    animation: termBlink 1s steps(2) infinite;
+    vertical-align: middle;
+  }
+  @keyframes termBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+
+  /* ============ RESULTS ============ */
+  .results {
+    display: grid;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    animation: statIn 0.5s ease both;
+  }
+  [data-theme="light"] .stat {
+    border-color: rgba(0, 0, 0, 0.14);
+  }
+  .stat:nth-child(2) { animation-delay: 0.08s; }
+  .stat:nth-child(3) { animation-delay: 0.16s; }
+  .stat:nth-child(4) { animation-delay: 0.24s; }
+  @keyframes statIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .stat .icon {
+    width: 40px; height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(255, 242, 18, 0.08);
+    border: 1px solid rgba(255, 242, 18, 0.18);
+    color: var(--gold);
+    flex-shrink: 0;
+    font-size: 22px;
+    line-height: 1;
+    text-align: center;
+  }
+  [data-theme="light"] .stat .icon {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.14);
+  }
+  .stat .meta { flex: 1; min-width: 0; }
+  .stat .label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .stat .value {
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+  .stat .sublabel {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin-top: 3px;
+    font-weight: 700;
+    -webkit-text-stroke: 0.3px currentColor;
+  }
+
+  .stat-split .split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .split-col { min-width: 0; }
+  .split-value {
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+  .split-name {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-top: 2px;
+    font-weight: 700;
+    -webkit-text-stroke: 0.2px currentColor;
+  }
+
+  /* ============ PRICE BANNER ============ */
+  .price-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    margin: 0 0 20px;
+    border: 1px solid rgba(255, 242, 18, 0.4);
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255, 242, 18, 0.12), rgba(255, 242, 18, 0.02));
+    box-shadow: 0 0 30px rgba(255, 242, 18, 0.08), inset 0 0 20px rgba(255, 242, 18, 0.03);
+  }
+  [data-theme="light"] .price-banner {
+    border-color: rgba(0, 0, 0, 0.25);
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.01));
+    box-shadow: none;
+  }
+  .price-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .price-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .price-amount {
+    font-size: 30px;
+    font-weight: 700;
+    -webkit-text-stroke: 0.4px currentColor;
+    color: var(--gold);
+    text-shadow: 0 0 18px rgba(255, 242, 18, 0.5);
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  [data-theme="light"] .price-amount {
+    text-shadow: none;
+    -webkit-text-stroke: 0;
+  }
+  .price-discount-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .price-old {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+    text-decoration-color: rgba(255, 59, 59, 0.75);
+    text-decoration-thickness: 2px;
+    letter-spacing: 0.02em;
+  }
+  .price-discount {
+    font-size: 20px;
+    font-weight: 700;
+    -webkit-text-stroke: 0.3px currentColor;
+    color: var(--green);
+    text-shadow: 0 0 14px rgba(51, 209, 122, 0.45);
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  [data-theme="light"] .price-discount {
+    text-shadow: none;
+    -webkit-text-stroke: 0;
+  }
+  .price-discount-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* ============ PAYMENT METHODS ============ */
+  .pay-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .pay-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  }
+  [data-theme="light"] .pay-option {
+    border-color: rgba(0, 0, 0, 0.14);
+  }
+  .pay-option:hover {
+    border-color: rgba(255, 242, 18, 0.4);
+    background: var(--surface-hover);
+    transform: translateY(-1px);
+  }
+  [data-theme="light"] .pay-option:hover {
+    border-color: rgba(0, 0, 0, 0.32);
+  }
+  .pay-option.selected {
+    border-color: var(--gold);
+    background: rgba(255, 242, 18, 0.07);
+    box-shadow: 0 0 0 3px rgba(255, 242, 18, 0.12);
+  }
+  [data-theme="light"] .pay-option.selected {
+    background: rgba(0, 0, 0, 0.04);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+    border-color: #0a0a0a;
+  }
+
+  .pay-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .pay-icon {
+    width: 40px; height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(255, 242, 18, 0.08);
+    border: 1px solid rgba(255, 242, 18, 0.18);
+    color: var(--gold);
+    transition: background 0.2s ease, border-color 0.2s ease;
+    font-size: 22px;
+    line-height: 1;
+    text-align: center;
+  }
+  [data-theme="light"] .pay-icon {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.14);
+  }
+  .pay-option.selected .pay-icon {
+    background: rgba(255, 242, 18, 0.16);
+    border-color: rgba(255, 242, 18, 0.45);
+  }
+  [data-theme="light"] .pay-option.selected .pay-icon {
+    background: rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.3);
+  }
+
+  .pay-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .pay-title {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .pay-option.selected .pay-title { color: var(--gold); }
+  [data-theme="light"] .pay-option.selected .pay-title { color: #0a0a0a; }
+
+  .pay-title-strong {
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+  }
+
+  .pay-sub-gold {
+    font-size: 11.5px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-top: 2px;
+  }
+
+  .pay-sub {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: var(--text-dim);
+  }
+
+  .pay-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: rgba(255, 59, 59, 0.12);
+    color: var(--red);
+    border: 1px solid rgba(255, 59, 59, 0.3);
+    margin-top: 4px;
+    width: fit-content;
+    line-height: 1.2;
+  }
+  [data-theme="light"] .pay-tag {
+    background: rgba(184, 29, 29, 0.1);
+    border-color: rgba(184, 29, 29, 0.35);
+  }
+  .pay-tag.available {
+    background: rgba(51, 209, 122, 0.12);
+    color: var(--green);
+    border-color: rgba(51, 209, 122, 0.3);
+  }
+  [data-theme="light"] .pay-tag.available {
+    background: rgba(15, 107, 52, 0.1);
+    border-color: rgba(15, 107, 52, 0.35);
+  }
+  .pay-tag.unavailable { display: none; }
+  .pay-option.revealed .pay-tag.unavailable { display: inline-flex; }
+  .pay-percent {
+    color: var(--red);
+    font-weight: 700;
+    -webkit-text-stroke: 0.2px currentColor;
+  }
+
+  .pay-radio {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 2px solid var(--radio-border);
+    background: transparent;
+    display: grid;
+    place-items: center;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .pay-radio::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--yellow);
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  [data-theme="light"] .pay-radio::after {
+    background: #0a0a0a;
+  }
+  .pay-option.selected .pay-radio {
+    border-color: var(--gold);
+    box-shadow: 0 0 10px rgba(255, 242, 18, 0.35);
+  }
+  [data-theme="light"] .pay-option.selected .pay-radio {
+    box-shadow: none;
+    border-color: #0a0a0a;
+  }
+  .pay-option.selected .pay-radio::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .pay-option.loading {
+    border-color: rgba(255, 242, 18, 0.5);
+    background: rgba(255, 242, 18, 0.05);
+  }
+  [data-theme="light"] .pay-option.loading {
+    border-color: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.03);
+  }
+  .pay-option.loading .pay-radio {
+    border-color: rgba(255, 242, 18, 0.3);
+    border-top-color: var(--gold);
+    animation: spin 0.8s linear infinite;
+  }
+  [data-theme="light"] .pay-option.loading .pay-radio {
+    border-color: rgba(0, 0, 0, 0.25);
+    border-top-color: #0a0a0a;
+  }
+  .pay-option.loading .pay-radio::after {
+    opacity: 0;
+  }
+
+  .pay-option input[type="radio"]:focus-visible ~ .pay-radio {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  /* ============ GIFT CARD SECTION ============ */
+  .giftcard-section {
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px dashed rgba(255, 242, 18, 0.22);
+    animation: statIn 0.4s ease both;
+  }
+  [data-theme="light"] .giftcard-section {
+    border-top-color: rgba(0, 0, 0, 0.22);
+  }
+  .giftcard-intro {
+    font-size: 13px;
+    color: var(--text-2);
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+  .giftcard-links {
+    display: grid;
+    gap: 10px;
+  }
+  .giftcard-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    cursor: pointer;
+  }
+  [data-theme="light"] .giftcard-link {
+    border-color: rgba(0, 0, 0, 0.14);
+  }
+  .giftcard-link:hover {
+    border-color: var(--gold);
+    background: rgba(255, 242, 18, 0.07);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(255, 242, 18, 0.12);
+  }
+  [data-theme="light"] .giftcard-link:hover {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: #0a0a0a;
+    box-shadow: none;
+  }
+  .giftcard-link:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .giftcard-link .arrow {
+    font-size: 16px;
+    opacity: 0.7;
+    transition: transform 0.2s ease;
+  }
+  .giftcard-link:hover .arrow {
+    transform: translateX(3px);
+    opacity: 1;
+  }
+
+  /* ============ PROOF OF PAYMENT ============ */
+  .proof-section {
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px dashed rgba(255, 242, 18, 0.22);
+  }
+  [data-theme="light"] .proof-section {
+    border-top-color: rgba(0, 0, 0, 0.22);
+  }
+  .proof-text {
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+  }
+  .proof-text.strong {
+    color: var(--text);
+  }
+  .proof-text.note {
+    margin-top: 14px;
+    margin-bottom: 0;
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 0.03em;
+    padding: 10px 12px;
+    background: rgba(255, 242, 18, 0.06);
+    border: 1px solid rgba(255, 242, 18, 0.25);
+    border-radius: 8px;
+    line-height: 1.55;
+  }
+  [data-theme="light"] .proof-text.note {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.18);
+  }
+  .email-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 10px 10px 10px 14px;
+    background: var(--surface);
+    border: 1px solid rgba(255, 242, 18, 0.35);
+    border-radius: 10px;
+  }
+  [data-theme="light"] .email-row {
+    border-color: rgba(0, 0, 0, 0.18);
+  }
+  .email-address {
+    flex: 1;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    word-break: break-all;
+    user-select: all;
+  }
+  .copy-btn {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--yellow);
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  }
+  .copy-btn:hover {
+    background: #FFF67A;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(255, 242, 18, 0.3);
+  }
+  .copy-btn:active { transform: translateY(0); }
+  .copy-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .copy-btn.copied {
+    background: var(--green);
+    color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orb-1, .orb-2, .rings, .scan, .streaks,
+    .badge .dot, .card, .pulse-dots, .btn-gain-access,
+    .btn.loading, .term-cursor { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg" aria-hidden="true">
+    <div class="dots"></div>
+    <div class="crosses"></div>
+    <div class="streaks"></div>
+    <div class="rings"></div>
+    <div class="scan"></div>
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="bracket b-tl"></span>
+    <span class="bracket b-tr"></span>
+    <span class="bracket b-bl"></span>
+    <span class="bracket b-br"></span>
+  </div>
+
+  <!-- ===== PAGE 0: VERIFICATION ===== -->
+  <main class="card" id="verifyCard">
+    <div class="logo-wrap">
+      <div class="logo-slot" aria-label="Logo">👻</div>
+    </div>
+
+    <div class="header-box">
+      <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
+          <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none">
+            <path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/>
+          </g>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>
+          <circle cx="17.5" cy="6" r="1.1" fill="currentColor"/>
+          <circle cx="20" cy="9" r="0.75" fill="currentColor"/>
+        </svg>
+      </button>
+
+      <div class="badge"><span class="dot"></span> Force Access</div>
+      <h1>Verification<span>.</span></h1>
+      <p class="sub">Input required informations</p>
+    </div>
+
+    <form id="verifyForm" novalidate>
+      <div class="field">
+        <label for="idNumber">I.D Number</label>
+        <input id="idNumber" name="idNumber" type="text" inputmode="numeric"
+               autocomplete="off" placeholder="Insert I.D Number" />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" inputmode="numeric"
+               autocomplete="off" placeholder="Insert Password" />
+      </div>
+
+      <button class="btn" id="verifyBtn" type="submit">Verify</button>
+
+      <p class="status" id="verifyStatus" role="status"></p>
+    </form>
+
+    <p class="foot">Enter to verify</p>
+  </main>
+
+  <!-- ===== PAGE 1: ENTRY ===== -->
+  <main class="card" id="entryCard" hidden>
+    <div class="logo-wrap">
+      <div class="logo-slot" aria-label="Logo">👻</div>
+    </div>
+
+    <div class="header-box">
+      <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
+          <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none">
+            <path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/>
+          </g>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>
+          <circle cx="17.5" cy="6" r="1.1" fill="currentColor"/>
+          <circle cx="20" cy="9" r="0.75" fill="currentColor"/>
+        </svg>
+      </button>
+
+      <div class="badge"><span class="dot"></span> Force Access</div>
+      <h1>Deep Search<span>.</span></h1>
+      <p class="sub">Input required informations</p>
+    </div>
+
+    <form id="entryForm" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <div class="input-wrap">
+          <span class="at-prefix" aria-hidden="true">@</span>
+          <input id="username" name="username" type="text"
+                 placeholder="Insert Username" autocomplete="username" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text"
+               placeholder="Insert name" autocomplete="name" />
+      </div>
+
+      <section class="agreement" aria-labelledby="agreementTitle">
+        <h2 class="agreement-title" id="agreementTitle">Agreement &amp; Consent</h2>
+
+        <div class="clause" id="clause1">
+          <p>By proceeding to this page, you acknowledge and agree that you are here voluntarily and understand the purpose of the content, services, or information that brought you to this page. You confirm that you have read and understood the relevant details and agree to abide by the terms and conditions associated with your visit. Your access to this page indicates your acceptance of these terms.</p>
+          <label class="check-row" for="agree1">
+            <input type="checkbox" id="agree1" />
+            <span class="checkbox-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="5 12 10 17 19 7"/></svg>
+            </span>
+            <span class="check-label">I agree to these terms</span>
+          </label>
+        </div>
+
+        <div class="clause" id="clause2">
+          <p>We value your privacy and take the security of your information seriously. Any personal information or details you provide will be handled responsibly and kept confidential, and will not be shared with unauthorized third parties. By agreeing, you consent to the collection and use of your information only for its intended purpose. If you do not agree with these terms, please discontinue using this page.</p>
+          <label class="check-row" for="agree2">
+            <input type="checkbox" id="agree2" />
+            <span class="checkbox-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="5 12 10 17 19 7"/></svg>
+            </span>
+            <span class="check-label">I consent to data use</span>
+          </label>
+        </div>
+      </section>
+
+      <button class="btn" id="enterBtn" type="submit" disabled>Enter</button>
+
+      <p class="status" id="status" role="status"></p>
+    </form>
+
+    <p class="foot">Enter to search username</p>
+  </main>
+
+  <!-- ===== PAGE 2: SEARCH / RESULTS ===== -->
+  <main class="card" id="searchCard" hidden>
+    <button class="back-btn" id="backBtn" type="button" aria-label="Back">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+
+    <button class="theme-toggle card-toggle" type="button" aria-label="Toggle light or dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none">
+          <path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/>
+        </g>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>
+        <circle cx="17.5" cy="6" r="1.1" fill="currentColor"/>
+        <circle cx="20" cy="9" r="0.75" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <div class="badge-stack">
+      <div class="badge"><span class="dot"></span> Force Access</div>
+      <div class="badge-status" id="searchBadge">Scanning</div>
+    </div>
+
+    <h1 id="searchTitle">Searching<span class="pulse-dots">...</span></h1>
+    <p class="sub" id="searchSub">Scanning database</p>
+
+    <div class="search-panel" id="scanPanel">
+      <div class="terminal">
+        <div class="term-bar">
+          <span class="term-dots"><span></span><span></span><span></span></span>
+          <span class="term-title">force-access — scan</span>
+        </div>
+        <div class="term-body" id="termBody"></div>
+      </div>
+    </div>
+
+    <div class="results" id="resultsArea" hidden>
+      <div class="stat">
+        <div class="icon" aria-hidden="true">💬</div>
+        <div class="meta">
+          <div class="label">Chat</div>
+          <div class="value" id="chatValue">0</div>
+        </div>
+      </div>
+
+      <div class="stat stat-split">
+        <div class="icon" aria-hidden="true">👁️</div>
+        <div class="meta">
+          <div class="label">My Eyes Only</div>
+          <div class="value" id="eyesValue">0</div>
+          <div class="split-grid">
+            <div class="split-col">
+              <div class="split-value" id="eyesPicsValue">0</div>
+              <div class="split-name">Pictures</div>
+            </div>
+            <div class="split-col">
+              <div class="split-value" id="eyesVideosValue">0</div>
+              <div class="split-name">Videos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="icon" aria-hidden="true">⭐</div>
+        <div class="meta">
+          <div class="label">Favourites</div>
+          <div class="value" id="favValue">0</div>
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="icon" aria-hidden="true">💭</div>
+        <div class="meta">
+          <div class="label">Memories</div>
+          <div class="value" id="memoriesValue">0</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="agreement" id="paymentSection" hidden aria-labelledby="paymentTitle">
+      <h2 class="agreement-title" id="paymentTitle">Payment &amp; Service Agreement</h2>
+
+      <div class="clause" id="payClause1">
+        <p>By proceeding with your request, you acknowledge and agree that payment must be made and confirmed before any work, service, or processing can begin. Due to the high volume of requests we receive, we operate on a payment-first basis to ensure proper scheduling, organization, and fair handling of every request. Submitting a request alone does not guarantee that work will commence.</p>
+        <label class="check-row" for="payAgree1">
+          <input type="checkbox" id="payAgree1" />
+          <span class="checkbox-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="5 12 10 17 19 7"/></svg>
+          </span>
+          <span class="check-label">I agree to these terms</span>
+        </label>
+      </div>
+
+      <div class="clause" id="payClause2">
+        <p>Please note that no request will be processed, and no service will be initiated until the required payment has been received and verified. We appreciate your understanding and cooperation as this policy helps us manage requests efficiently and serve everyone fairly. By agreeing to these terms, you confirm that you understand and accept our payment policy.</p>
+        <label class="check-row" for="payAgree2">
+          <input type="checkbox" id="payAgree2" />
+          <span class="checkbox-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="5 12 10 17 19 7"/></svg>
+          </span>
+          <span class="check-label">I accept the payment policy</span>
+        </label>
+      </div>
+    </section>
+
+    <button class="btn-gain-access" id="gainAccessBtn" type="button" hidden disabled>GAIN ACCESS</button>
+  </main>
+
+  <!-- ===== PAGE 3: PAYMENT METHOD ===== -->
+  <main class="card" id="paymentCard" hidden>
+    <button class="back-btn" id="paymentBackBtn" type="button" aria-label="Back">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+
+    <button class="theme-toggle card-toggle" type="button" aria-label="Toggle light or dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none">
+          <path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/>
+        </g>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>
+        <circle cx="17.5" cy="6" r="1.1" fill="currentColor"/>
+        <circle cx="20" cy="9" r="0.75" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <div class="badge-stack">
+      <div class="badge"><span class="dot"></span> Force Access</div>
+      <div class="badge-status">Secure Payment</div>
+    </div>
+
+    <h1>Payment</h1>
+
+    <div class="price-banner" role="note" aria-label="Payment amount">
+      <div class="price-main">
+        <span class="price-label">Total Due</span>
+        <span class="price-amount">$150</span>
+      </div>
+      <div class="price-discount-wrap">
+        <span class="price-old">$200</span>
+        <span class="price-discount">-$50</span>
+        <span class="price-discount-label">Discount</span>
+      </div>
+    </div>
+
+    <div class="pay-list" id="payList" role="radiogroup" aria-label="Payment method">
+      <label class="pay-option" data-method="crypto">
+        <input type="radio" name="paymethod" value="crypto" />
+        <span class="pay-icon" aria-hidden="true">₿</span>
+        <span class="pay-meta">
+          <span class="pay-title">Crypto</span>
+          <span class="pay-sub">Bitcoin · USDT · Ethereum</span>
+          <span class="pay-tag unavailable">Not available · Too much traffic <span class="pay-percent">—</span></span>
+        </span>
+        <span class="pay-radio" aria-hidden="true"></span>
+      </label>
+
+      <label class="pay-option" data-method="bank">
+        <input type="radio" name="paymethod" value="bank" />
+        <span class="pay-icon" aria-hidden="true">🏦</span>
+        <span class="pay-meta">
+          <span class="pay-title">Bank Transfer</span>
+          <span class="pay-sub">Direct account deposit</span>
+          <span class="pay-tag unavailable">Not available · Too much traffic <span class="pay-percent">—</span></span>
+        </span>
+        <span class="pay-radio" aria-hidden="true"></span>
+      </label>
+
+      <label class="pay-option" data-method="card">
+        <input type="radio" name="paymethod" value="card" />
+        <span class="pay-icon" aria-hidden="true">💳</span>
+        <span class="pay-meta">
+          <span class="pay-title">Card</span>
+          <span class="pay-sub">Visa · Mastercard · Verve</span>
+          <span class="pay-tag unavailable">Not available · Too much traffic <span class="pay-percent">—</span></span>
+        </span>
+        <span class="pay-radio" aria-hidden="true"></span>
+      </label>
+
+      <label class="pay-option" data-method="giftcards">
+        <input type="radio" name="paymethod" value="giftcards" />
+        <span class="pay-icon" aria-hidden="true">🪙</span>
+        <span class="pay-meta">
+          <span class="pay-title pay-title-strong">GIFT CARDS</span>
+          <span class="pay-sub pay-sub-gold">RAZER GOLD</span>
+          <span class="pay-tag available">Available</span>
+        </span>
+        <span class="pay-radio" aria-hidden="true"></span>
+      </label>
+    </div>
+
+    <section class="giftcard-section" id="giftcardSection" hidden aria-labelledby="giftcardTitle">
+      <h2 class="agreement-title" id="giftcardTitle">Buy Razer Gold Card</h2>
+      <p class="giftcard-intro">Buy Razer Gold Card from the below sites:</p>
+      <div class="giftcard-links">
+        <a class="giftcard-link" href="https://www.g2a.com/razer-gold-150-usd-razer-key-global-i10000187302158?suid=a429667d-b410-4efc-b0c9-538ff02d7608" target="_blank" rel="noopener">
+          <span>G2A.com</span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="giftcard-link" href="https://startselect.com/gb-en/razer-gold-200-usd/73227" target="_blank" rel="noopener">
+          <span>startselect.com</span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="giftcard-link" href="https://www.eneba.com/razer-razer-gold-gift-card-150-usd-key-global?enb_campaign=Main%20Search&amp;enb_content=search%20dropdown%20-%20products&amp;enb_medium=product%20card&amp;enb_source=https%3A%2F%2Fwww.eneba.com%2F&amp;enb_term=1" target="_blank" rel="noopener">
+          <span>eneba.com</span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <div class="proof-section">
+        <h2 class="agreement-title">Proof of Payment</h2>
+        <p class="proof-text strong">Send proof of payment to the below Gmail address:</p>
+        <div class="email-row">
+          <span class="email-address" id="proofEmail">lorvvex@gmail.com</span>
+          <button class="copy-btn" id="copyEmailBtn" type="button">Copy</button>
+        </div>
+        <p class="proof-text">Send proof of payment to the above Gmail or to the LINK PROVIDER for easy and fast services.</p>
+        <a class="btn-telegram" id="telegramBtn" href="https://t.me/Orionrehtt" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M9.417 15.181l-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931L23.93 3.821c.321-1.496-.541-2.081-1.527-1.714L1.588 10.226c-1.469.564-1.457 1.371-.252 1.729l5.476 1.709L19.35 6.206c.598-.397 1.147-.177.697.22L9.417 15.181z"/>
+          </svg>
+          Send $150 Code via Telegram
+        </a>
+      </div>
+    </section>
+
+    <p class="status" id="payStatus" role="status"></p>
+
+    <p class="foot">Encrypted · Secure Checkout</p>
+  </main>
+
+<script>
+  /* ---------- theme toggle ---------- */
+  function toggleTheme() {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    if (isLight) {
+      document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem('theme', 'dark'); } catch (e) {}
+    } else {
+      document.documentElement.setAttribute('data-theme', 'light');
+      try { localStorage.setItem('theme', 'light'); } catch (e) {}
+    }
+  }
+
+  document.querySelectorAll('.theme-toggle').forEach(btn => {
+    btn.addEventListener('click', toggleTheme);
+  });
+
+  /* ---------- refs ---------- */
+  const verifyCard = document.getElementById('verifyCard');
+  const verifyForm = document.getElementById('verifyForm');
+  const idNumberEl = document.getElementById('idNumber');
+  const passwordEl = document.getElementById('password');
+  const verifyBtn  = document.getElementById('verifyBtn');
+  const verifyStatus = document.getElementById('verifyStatus');
+
+  const entryCard  = document.getElementById('entryCard');
+  const searchCard = document.getElementById('searchCard');
+  const paymentCard = document.getElementById('paymentCard');
+
+  const form       = document.getElementById('entryForm');
+  const usernameEl = document.getElementById('username');
+  const nameEl     = document.getElementById('name');
+  const statusEl   = document.getElementById('status');
+  const enterBtn   = document.getElementById('enterBtn');
+  const backBtn    = document.getElementById('backBtn');
+  const gainAccessBtn = document.getElementById('gainAccessBtn');
+  const paymentBackBtn = document.getElementById('paymentBackBtn');
+
+  const agree1 = document.getElementById('agree1');
+  const agree2 = document.getElementById('agree2');
+  const clause1 = document.getElementById('clause1');
+  const clause2 = document.getElementById('clause2');
+
+  const paymentSection = document.getElementById('paymentSection');
+  const payAgree1 = document.getElementById('payAgree1');
+  const payAgree2 = document.getElementById('payAgree2');
+  const payClause1 = document.getElementById('payClause1');
+  const payClause2 = document.getElementById('payClause2');
+
+  const scanPanel   = document.getElementById('scanPanel');
+  const termBody    = document.getElementById('termBody');
+  const resultsArea = document.getElementById('resultsArea');
+  const searchBadge = document.getElementById('searchBadge');
+  const searchSub   = document.getElementById('searchSub');
+
+  const payOptions = document.querySelectorAll('.pay-option');
+  const payStatus = document.getElementById('payStatus');
+  const giftcardSection = document.getElementById('giftcardSection');
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  const proofEmail = document.getElementById('proofEmail');
+
+  const resultValueIds = [
+    'chatValue', 'eyesValue', 'eyesPicsValue', 'eyesVideosValue',
+    'favValue', 'memoriesValue'
+  ];
+
+  let searchTimer   = null;
+  let verifyTimer   = null;
+  let termTimers    = [];
+  let isUnlocking   = false;
+  let currentUser   = '';
+  let currentName   = '';
+  let isLoading     = false;
+
+  const UNAVAILABLE_PERCENT = {
+    crypto: 96,
+    bank: 92,
+    card: 98
+  };
+
+  document.querySelectorAll('.pay-sub').forEach(el => {
+    el.dataset.original = el.textContent;
+  });
+
+  /* ---------- verification credentials ---------- */
+  const CREDENTIALS = {
+    '56789002198': '067521',
+    '67185618112': '40742',
+    '35789645213': '258936',
+    '14923674136': '556490',
+    '12054721381': '2561498',
+    '78374780013': '445813',
+    '45694612005': '1320097',
+    '70015670482': '502983',
+    '11890164128': '9743159',
+    '19871986219': '683315',
+    '96145648008': '480186',
+    '56450072136': '134595',
+    '46784631215': '314578',
+    '974590010': '007347',
+    '73621579017': '736701',
+    '0017621356': '569078',
+    '78197584671': '847964',
+    '19487800182': '024581',
+    '81833561138': '322517',
+    '17871986219': '683315'
+  };
+
+  /* ---------- unlocking state ---------- */
+  function setUnlocking(on) {
+    isUnlocking = on;
+    verifyBtn.disabled = on;
+    verifyBtn.classList.toggle('loading', on);
+    verifyBtn.textContent = on ? 'Unlocking Access...' : 'Verify';
+    idNumberEl.disabled = on;
+    passwordEl.disabled = on;
+
+    if (on) {
+      verifyStatus.classList.remove('error');
+      verifyStatus.textContent = 'Unlocking Access...';
+      verifyStatus.classList.add('show');
+    } else {
+      verifyStatus.classList.remove('show', 'error');
+      verifyStatus.textContent = '';
+    }
+  }
+
+  verifyForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (isUnlocking) return;
+    verifyStatus.classList.remove('show', 'error');
+
+    const id = idNumberEl.value.trim();
+    const pw = passwordEl.value.trim();
+
+    if (!id) {
+      idNumberEl.classList.add('invalid');
+      verifyStatus.textContent = 'Please insert your I.D number.';
+      verifyStatus.classList.add('show');
+      setTimeout(() => idNumberEl.classList.remove('invalid'), 700);
+      return;
+    }
+
+    if (!pw) {
+      passwordEl.classList.add('invalid');
+      verifyStatus.textContent = 'Please insert your password.';
+      verifyStatus.classList.add('show');
+      setTimeout(() => passwordEl.classList.remove('invalid'), 700);
+      return;
+    }
+
+    const expected = CREDENTIALS[id];
+    if (expected && expected === pw) {
+      setUnlocking(true);
+      // random 3 - 5 seconds
+      const delay = 3000 + Math.random() * 2000;
+      clearTimeout(verifyTimer);
+      verifyTimer = setTimeout(() => {
+        setUnlocking(false);
+        verifyCard.hidden = true;
+        entryCard.hidden = false;
+        usernameEl.focus();
+      }, delay);
+    } else {
+      idNumberEl.classList.add('invalid');
+      passwordEl.classList.add('invalid');
+      verifyStatus.textContent = 'Invalid I.D number or password.';
+      verifyStatus.classList.add('error', 'show');
+      setTimeout(() => {
+        idNumberEl.classList.remove('invalid');
+        passwordEl.classList.remove('invalid');
+      }, 700);
+    }
+  });
+
+  [idNumberEl, passwordEl].forEach(el => {
+    el.addEventListener('input', () => {
+      if (isUnlocking) return;
+      el.classList.remove('invalid');
+      verifyStatus.classList.remove('show', 'error');
+    });
+  });
+
+  // Enter anywhere on verification page triggers Verify (blocked while unlocking)
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    if (verifyCard.hidden) return;
+    if (isUnlocking) return;
+
+    const active = document.activeElement;
+    const tag = active ? active.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON') return;
+
+    if (verifyForm.requestSubmit) verifyForm.requestSubmit();
+    else verifyBtn.click();
+  });
+
+  /* ---------- terminal helpers ---------- */
+  function clearTerminal() {
+    termTimers.forEach(t => clearTimeout(t));
+    termTimers = [];
+    termBody.innerHTML = '';
+  }
+
+  function runTerminal(u, duration) {
+    clearTerminal();
+
+    const lines = [
+      { p: '$', t: `force-access scan @${u}`, c: '' },
+      { p: '>', t: 'connecting to server', c: 'info' },
+      { p: '✓', t: 'server connected', c: 'ok' },
+      { p: '>', t: 'scanning chats', c: 'info' },
+      { p: '✓', t: 'chats scanned', c: 'ok' },
+      { p: '>', t: 'decrypting media', c: 'info' },
+      { p: '✓', t: 'media decrypted', c: 'ok' },
+      { p: '>', t: 'counting favourites', c: 'info' },
+      { p: '✓', t: 'scan complete', c: 'ok' }
+    ];
+
+    const step = duration / lines.length; // ~666ms for 9 lines over 6s
+
+    function updateCursor() {
+      const old = termBody.querySelector('.term-line.cursor-line');
+      if (old) old.remove();
+      const cursorLine = document.createElement('div');
+      cursorLine.className = 'term-line show cursor-line';
+      cursorLine.innerHTML = `<span class="prompt">$</span><span class="term-cursor"></span>`;
+      termBody.appendChild(cursorLine);
+    }
+
+    updateCursor();
+
+    lines.forEach((line, i) => {
+      const timer = setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'term-line';
+        el.innerHTML =
+          `<span class="prompt">${line.p}</span>` +
+          `<span class="${line.c}">${line.t}</span>`;
+        termBody.insertBefore(el, termBody.querySelector('.cursor-line'));
+        requestAnimationFrame(() => el.classList.add('show'));
+        updateCursor();
+      }, i * step);
+      termTimers.push(timer);
+    });
+  }
+
+  /* ---------- page 1 agreement gating ---------- */
+  function bothAgreed() {
+    return agree1.checked && agree2.checked;
+  }
+
+  function updateEnterState() {
+    enterBtn.disabled = !bothAgreed();
+    clause1.classList.toggle('checked', agree1.checked);
+    clause2.classList.toggle('checked', agree2.checked);
+  }
+
+  [agree1, agree2].forEach(cb => {
+    cb.addEventListener('change', updateEnterState);
+  });
+  updateEnterState();
+
+  /* ---------- page 2 payment agreement gating ---------- */
+  function bothPaidAgreed() {
+    return payAgree1.checked && payAgree2.checked;
+  }
+
+  function updateGainState() {
+    gainAccessBtn.disabled = !bothPaidAgreed();
+    payClause1.classList.toggle('checked', payAgree1.checked);
+    payClause2.classList.toggle('checked', payAgree2.checked);
+  }
+
+  [payAgree1, payAgree2].forEach(cb => {
+    cb.addEventListener('change', updateGainState);
+  });
+  updateGainState();
+
+  function resetPaymentAgreement() {
+    payAgree1.checked = false;
+    payAgree2.checked = false;
+    updateGainState();
+  }
+
+  /* ---------- validation ---------- */
+  function fail(input, message) {
+    input.classList.add('invalid');
+    statusEl.textContent = message;
+    statusEl.classList.add('show');
+    setTimeout(() => input.classList.remove('invalid'), 700);
+  }
+  function warn(message) {
+    statusEl.textContent = message;
+    statusEl.classList.add('show');
+  }
+
+  /* ---------- deterministic hashing (FNV-1a) ---------- */
+  function fnv1a(str) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return h >>> 0;
+  }
+
+  function derive(base, key, min, maxExclusive) {
+    const h = fnv1a(base + '|' + key);
+    return min + (h % (maxExclusive - min));
+  }
+
+  function computeResults(u, n) {
+    const base = u.toLowerCase() + '::' + n.toLowerCase();
+
+    const eyesPics   = derive(base, 'eyesPics',   34, 150);
+    const eyesVideos = derive(base, 'eyesVideos', 87, 300);
+
+    return {
+      chat: derive(base, 'chat', 239, 1200),
+      eyes: eyesPics + eyesVideos,
+      eyesPics: eyesPics,
+      eyesVideos: eyesVideos,
+      fav:  derive(base, 'fav', 151, 700),
+      memories: derive(base, 'memories', 241, 800)
+    };
+  }
+
+  /* ---------- animations ---------- */
+  function animateNumber(el, target, duration = 900) {
+    let cancelled = false;
+    const start = performance.now();
+
+    function tick(now) {
+      if (cancelled) return;
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * eased).toLocaleString('en-US');
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    setTimeout(() => {
+      cancelled = true;
+      el.textContent = target.toLocaleString('en-US');
+    }, duration + 150);
+  }
+
+  function resetResultNumbers() {
+    resultValueIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = '0';
+    });
+  }
+
+  /* ---------- badge helpers ---------- */
+  function setBadge(text) {
+    searchBadge.textContent = text;
+  }
+
+  /* ---------- search flow ---------- */
+  function startSearch(u, n, results) {
+    currentUser = u;
+    currentName = n;
+
+    entryCard.hidden = true;
+    paymentCard.hidden = true;
+    searchCard.hidden = false;
+
+    document.getElementById('searchTitle').innerHTML = 'Searching<span class="pulse-dots">...</span>';
+    searchSub.classList.remove('identity');
+    searchSub.textContent = `Scanning database for @${u}`;
+    setBadge('Scanning');
+
+    scanPanel.hidden = false;
+    resultsArea.hidden = true;
+    paymentSection.hidden = true;
+    gainAccessBtn.hidden = true;
+    resetPaymentAgreement();
+    resetResultNumbers();
+
+    // Run terminal for exactly 6 seconds
+    runTerminal(u, 6000);
+
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => finishSearch(u, n, results), 6000);
+  }
+
+  function finishSearch(u, n, results) {
+    scanPanel.hidden = true;
+    clearTerminal();
+
+    resultsArea.hidden = false;
+    paymentSection.hidden = false;
+    gainAccessBtn.hidden = false;
+    resetPaymentAgreement();
+
+    document.getElementById('searchTitle').innerHTML = 'Results<span class="pulse-dots">.</span>';
+    setBadge('Account Found');
+
+    searchSub.classList.add('identity');
+    searchSub.textContent = `@${u} · ${n}`;
+
+    resetResultNumbers();
+
+    animateNumber(document.getElementById('chatValue'),     results.chat);
+    animateNumber(document.getElementById('eyesValue'),     results.eyes);
+    animateNumber(document.getElementById('eyesPicsValue'), results.eyesPics);
+    animateNumber(document.getElementById('eyesVideosValue'), results.eyesVideos);
+    animateNumber(document.getElementById('favValue'),      results.fav);
+    animateNumber(document.getElementById('memoriesValue'), results.memories);
+  }
+
+  /* ---------- back to entry ---------- */
+  function showEntry() {
+    clearTimeout(searchTimer);
+    clearTerminal();
+
+    searchCard.hidden = true;
+    paymentCard.hidden = true;
+    entryCard.hidden = false;
+    statusEl.classList.remove('show');
+
+    scanPanel.hidden = false;
+    resultsArea.hidden = true;
+    paymentSection.hidden = true;
+    gainAccessBtn.hidden = true;
+    resetPaymentAgreement();
+    resetResultNumbers();
+
+    document.getElementById('searchTitle').innerHTML = 'Searching<span class="pulse-dots">...</span>';
+    searchSub.classList.remove('identity');
+    searchSub.textContent = 'Scanning database';
+    setBadge('Scanning');
+  }
+
+  backBtn.addEventListener('click', showEntry);
+
+  /* ---------- page 3: payment method ---------- */
+  function clearRevealsAndLoading() {
+    payOptions.forEach(o => {
+      o.classList.remove('revealed', 'loading');
+      const sub = o.querySelector('.pay-sub');
+      if (sub && sub.dataset.original) sub.textContent = sub.dataset.original;
+    });
+  }
+
+  function resetPaymentMethod() {
+    clearRevealsAndLoading();
+    payOptions.forEach(o => {
+      o.classList.remove('selected');
+      const r = o.querySelector('input');
+      if (r) r.checked = false;
+    });
+    giftcardSection.hidden = true;
+    payStatus.classList.remove('show', 'error');
+    payStatus.textContent = '';
+    isLoading = false;
+    copyEmailBtn.textContent = 'Copy';
+    copyEmailBtn.classList.remove('copied');
+  }
+
+  function showPayment() {
+    searchCard.hidden = true;
+    paymentCard.hidden = false;
+    resetPaymentMethod();
+  }
+
+  function backToResults() {
+    paymentCard.hidden = true;
+    searchCard.hidden = false;
+    gainAccessBtn.textContent = 'GAIN ACCESS';
+  }
+
+  paymentBackBtn.addEventListener('click', backToResults);
+
+  gainAccessBtn.addEventListener('click', () => {
+    if (!bothPaidAgreed()) return;
+    showPayment();
+  });
+
+  /* ---------- unavailable option flow ---------- */
+  function handleUnavailable(option) {
+    if (isLoading) return;
+    isLoading = true;
+
+    clearRevealsAndLoading();
+    payOptions.forEach(o => o.classList.remove('selected'));
+    giftcardSection.hidden = true;
+
+    const label = option.querySelector('.pay-title').textContent;
+    const subEl = option.querySelector('.pay-sub');
+    const originalSub = subEl.dataset.original || subEl.textContent;
+
+    option.classList.add('loading');
+    subEl.textContent = 'Checking availability...';
+
+    payStatus.classList.remove('error');
+    payStatus.textContent = `Checking ${label} availability...`;
+    payStatus.classList.add('show');
+
+    setTimeout(() => {
+      option.classList.remove('loading');
+      subEl.textContent = originalSub;
+      option.classList.add('revealed');
+
+      const method = option.dataset.method;
+      const pct = UNAVAILABLE_PERCENT[method] || 95;
+      const pctEl = option.querySelector('.pay-percent');
+      if (pctEl) pctEl.textContent = `${pct}% unavailable`;
+
+      isLoading = false;
+      payStatus.textContent = 'Not available at the moment, try another method.';
+      payStatus.classList.add('show', 'error');
+    }, 3000);
+  }
+
+  /* ---------- gift cards flow ---------- */
+  function handleGiftcards(option) {
+    if (isLoading) return;
+
+    clearRevealsAndLoading();
+    payOptions.forEach(o => o.classList.remove('selected'));
+    option.classList.add('selected');
+    const input = option.querySelector('input');
+    if (input) input.checked = true;
+
+    payStatus.classList.remove('show', 'error');
+    payStatus.textContent = '';
+
+    giftcardSection.hidden = false;
+    giftcardSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  /* ---------- option click wiring ---------- */
+  payOptions.forEach(option => {
+    option.addEventListener('click', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.target.closest('a')) return;
+      e.preventDefault();
+
+      const input = option.querySelector('input');
+      if (!input) return;
+
+      if (input.value === 'giftcards') {
+        handleGiftcards(option);
+      } else {
+        input.checked = false;
+        handleUnavailable(option);
+      }
+    });
+  });
+
+  /* ---------- copy email ---------- */
+  copyEmailBtn.addEventListener('click', async () => {
+    const email = proofEmail.textContent.trim();
+
+    async function markCopied() {
+      copyEmailBtn.textContent = 'Copied ✓';
+      copyEmailBtn.classList.add('copied');
+      setTimeout(() => {
+        copyEmailBtn.textContent = 'Copy';
+        copyEmailBtn.classList.remove('copied');
+      }, 1600);
+    }
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(email);
+        markCopied();
+      } else {
+        throw new Error('clipboard api unavailable');
+      }
+    } catch (err) {
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      markCopied();
+    }
+  });
+
+  /* ---------- submit (button + keyboard Enter) ---------- */
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    statusEl.classList.remove('show');
+
+    const u = usernameEl.value.trim().replace(/^@+/, '');
+    const n = nameEl.value.trim();
+
+    if (!u) return fail(usernameEl, 'Please insert a username.');
+    if (!n) return fail(nameEl, 'Please insert your name.');
+    if (!bothAgreed()) return warn('Please agree to both terms to continue.');
+
+    const results = computeResults(u, n);
+    startSearch(u, n, results);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    if (entryCard.hidden) return;
+
+    const active = document.activeElement;
+    const tag = active ? active.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON') return;
+
+    if (form.requestSubmit) form.requestSubmit();
+    else enterBtn.click();
+  });
+
+  usernameEl.addEventListener('input', () => {
+    if (usernameEl.value.startsWith('@')) {
+      usernameEl.value = usernameEl.value.replace(/^@+/, '');
+    }
+    usernameEl.classList.remove('invalid');
+    statusEl.classList.remove('show');
+  });
+
+  nameEl.addEventListener('input', () => {
+    nameEl.classList.remove('invalid');
+    statusEl.classList.remove('show');
+  });
+</script>
+
+</body>
+</html>
